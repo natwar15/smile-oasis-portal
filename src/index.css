@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 100% 96%;
+    --foreground: 195 52% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 195 52% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 195 52% 15%;
+    --primary: 174 41% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 48 80% 92%;
+    --secondary-foreground: 195 52% 15%;
+    --muted: 48 40% 94%;
+    --muted-foreground: 195 20% 40%;
+    --accent: 19 76% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 48 30% 85%;
+    --input: 48 30% 85%;
+    --ring: 174 41% 39%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  .print-expand { max-height: none !important; overflow: visible !important; }
+  body { background: white !important; }
+  .page-break { page-break-before: always; }
+}
+
+/* RTL support */
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+/* Smooth transitions */
+.slide-enter { animation: slideIn 0.3s ease-out; }
+.slide-exit { animation: slideOut 0.3s ease-in; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-20px); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes countUp { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+.fade-in { animation: fadeIn 0.4s ease-out both; }
+.count-up { animation: countUp 0.5s ease-out both; }
+
+/* Staggered children */
+.stagger > * { animation: fadeIn 0.4s ease-out both; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 320ms; }
+.stagger > *:nth-child(6) { animation-delay: 400ms; }
